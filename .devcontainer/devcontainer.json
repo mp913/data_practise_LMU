@@ -1,0 +1,44 @@
+{
+  "name": "CUDA Runtime",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "."
+  },
+
+  // Pass GPUs + larger shared memory for PyTorch DataLoader workers
+  "runArgs": [
+    "--init",
+    "--gpus=all",
+    "--shm-size=8g"
+  ],
+
+  "containerEnv": {
+    "NVIDIA_VISIBLE_DEVICES": "all",
+    "NVIDIA_DRIVER_CAPABILITIES": "compute,utility",
+    "TORCH_CUDA_ARCH_LIST": "Auto"
+  },
+
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {},
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    }
+  },
+
+  "forwardPorts": [3000, 5173, 8000, 8888],
+  "remoteUser": "root",
+  "postCreateCommand": "python3 -m pip install --upgrade pip",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-toolsai.jupyter",
+        "dbaeumer.vscode-eslint"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  }
+}
