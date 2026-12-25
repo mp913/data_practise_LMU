@@ -32,7 +32,9 @@
 
   "forwardPorts": [3000, 5173, 8000, 8888],
   "remoteUser": "root",
-  "postCreateCommand": "python3 -m pip install --upgrade pip && git config core.filemode false",
+
+  // Create .venv, install ML + CuPy + Jupyter kernel, and keep git filemode off
+  "postCreateCommand": "apt-get update && apt-get install -y python3-venv python3-pip && python3 -m venv .venv && .venv/bin/python -m pip install --upgrade pip && .venv/bin/pip install ipykernel cupy-cuda12x numpy pandas scipy matplotlib scikit-learn && .venv/bin/python -m ipykernel install --user --name=mlp-venv --display-name 'Python (.venv CUDA)' && git config core.filemode false",
 
   "customizations": {
     "vscode": {
@@ -42,7 +44,8 @@
         "dbaeumer.vscode-eslint"
       ],
       "settings": {
-        "terminal.integrated.defaultProfile.linux": "bash"
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "python.defaultInterpreterPath": "/workspaces/data_practise_LMU/.venv/bin/python"
       }
     }
   }
