@@ -1,0 +1,18 @@
+{
+  "epoch": 4950,
+  "target_epochs": 5000,
+  "zoom_idx": 3,
+  "step_size": 100,
+  "lr": 0.001,
+  "paused": false,
+  "quit_requested": false,
+  "running": true,
+  "best_val": 9.999999747378752e-05,
+  "best_epoch": 950,
+  "last_train_loss": 9.999999747378752e-05,
+  "last_val_loss": 9.999999747378752e-05,
+  "epochs_per_sec": 48.857979324778505,
+  "pending_commands": 0,
+  "last_message": "idle",
+  "error": null
+}
