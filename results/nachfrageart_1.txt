@@ -1,0 +1,63 @@
+Dataset: data/nachfrageart_1.csv
+
+Train rows: 66,180 | Test rows: 16,546
+
+=== Baseline: complete-case test metrics ===
+Train coverage: 42,015/66,180
+Test coverage: 10,378/16,546
+            model     rmse      mae        r2
+    Random forest 3.802261 2.858068  0.421076
+    XGBoost (GPU) 3.863568 2.931188  0.402256
+Gradient boosting 3.906958 2.963264  0.388755
+              KNN 4.125156 3.099800  0.318574
+Linear regression 4.278462 3.265093  0.266984
+  Regression tree 5.174016 3.689507 -0.071997
+
+=== Grid search: mean cross-validation metrics ===
+               imputer             model     rmse      mae        r2
+         SimpleImputer     Random forest 4.267030 3.200705  0.368850
+  SimpleImputer (mean)     Random forest 4.271819 3.204929  0.367440
+SimpleImputer (median)     Random forest 4.274169 3.206623  0.366746
+      IterativeImputer     Random forest 4.280331 3.209991  0.364922
+      GMMImputer (k=3)     Random forest 4.280801 3.210825  0.364783
+      GMMImputer (k=1)     Random forest 4.282314 3.211300  0.364334
+      KNNImputer (k=5)     Random forest 4.288987 3.216769  0.362341
+         SimpleImputer     XGBoost (GPU) 4.320383 3.270753  0.352987
+      KNNImputer (k=5)     XGBoost (GPU) 4.322799 3.273250  0.352252
+  SimpleImputer (mean)     XGBoost (GPU) 4.322951 3.273115  0.352213
+SimpleImputer (median)     XGBoost (GPU) 4.323197 3.273470  0.352140
+      IterativeImputer     XGBoost (GPU) 4.324009 3.275316  0.351891
+      GMMImputer (k=1)     XGBoost (GPU) 4.324420 3.275029  0.351773
+      GMMImputer (k=3)     XGBoost (GPU) 4.324734 3.275865  0.351676
+      KNNImputer (k=5) Gradient boosting 4.369233 3.310515  0.338274
+      GMMImputer (k=3) Gradient boosting 4.369998 3.310835  0.338036
+  SimpleImputer (mean) Gradient boosting 4.370072 3.310999  0.338019
+SimpleImputer (median) Gradient boosting 4.370841 3.313019  0.337786
+      IterativeImputer Gradient boosting 4.371051 3.312724  0.337725
+      GMMImputer (k=1) Gradient boosting 4.371098 3.312393  0.337714
+         SimpleImputer Gradient boosting 4.372507 3.310842  0.337272
+SimpleImputer (median)               KNN 4.543746 3.416361  0.284347
+  SimpleImputer (mean)               KNN 4.544437 3.416928  0.284128
+      IterativeImputer               KNN 4.552539 3.424448  0.281578
+      GMMImputer (k=1)               KNN 4.552671 3.424348  0.281537
+      GMMImputer (k=3)               KNN 4.552671 3.424496  0.281536
+      KNNImputer (k=5)               KNN 4.553545 3.423789  0.281251
+         SimpleImputer               KNN 4.562839 3.433305  0.278321
+      GMMImputer (k=1) Linear regression 4.705075 3.580164  0.232605
+      IterativeImputer Linear regression 4.705090 3.580170  0.232600
+      GMMImputer (k=3) Linear regression 4.705127 3.580198  0.232588
+      KNNImputer (k=5) Linear regression 4.707056 3.581159  0.231956
+  SimpleImputer (mean) Linear regression 4.709960 3.584144  0.231008
+SimpleImputer (median) Linear regression 4.710046 3.584222  0.230980
+         SimpleImputer Linear regression 4.731409 3.601592  0.223981
+         SimpleImputer   Regression tree 5.769046 4.176240 -0.153869
+SimpleImputer (median)   Regression tree 5.778229 4.190985 -0.157536
+      IterativeImputer   Regression tree 5.782428 4.193581 -0.159163
+      GMMImputer (k=1)   Regression tree 5.782448 4.198947 -0.159174
+      GMMImputer (k=3)   Regression tree 5.787617 4.204714 -0.161352
+  SimpleImputer (mean)   Regression tree 5.810774 4.202420 -0.170596
+      KNNImputer (k=5)   Regression tree 5.846586 4.252698 -0.185056
+
+=== Winning pair: held-out test metrics ===
+      imputer         model     rmse      mae       r2
+SimpleImputer Random forest 4.292706 3.217584 0.367380
